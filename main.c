@@ -87,7 +87,11 @@
 /* Potentiometer configuration */
 #define ADC_MAX             4095
 #define ADC_CENTER          2048
-#define ADC_DEAD_ZONE       100
+#define ADC_DEAD_ZONE       25
+
+// Voltage level 
+#define MOTOR_SUPPLY_MV    6000
+#define MOTOR_MIN_MV       3000
 
 /* Motor configuration */
 #define MOTOR_PINS          (GPIO_PIN_6 | GPIO_PIN_7)
@@ -137,6 +141,8 @@
 
 /* UART receive buffer */
 #define UART_BUFFER_SIZE    32
+
+
 
 /* ============================================================
  * 2. GLOBAL VARIABLES
@@ -373,7 +379,8 @@ static uint32_t read_adc(void)
  * ADC = 2048    ->     0
  * ADC = 4095    -> +1000
  *
- * Dead zone: 1948 to 2148
+ * Old Dead zone: 1948 to 2148
+ * New Dead Zone: 
  * ============================================================ */
 
 static int32_t adc_to_command(uint32_t adc)
@@ -522,7 +529,13 @@ static void motor_set(int32_t command)
                 (uint32_t)command :
                 (uint32_t)(-command);
 
-    pulseWidth = (pwmPeriod * magnitude) / COMMAND_MAX;
+    uint32_t minPulse;
+
+    minPulse = (pwmPeriod * MOTOR_MIN_MV) / MOTOR_SUPPLY_MV;
+
+    pulseWidth = minPulse +
+             ((pwmPeriod - minPulse) * magnitude)
+             / COMMAND_MAX;
 
     /* Keep pulse width within valid hardware limits */
     if (pulseWidth == 0)
