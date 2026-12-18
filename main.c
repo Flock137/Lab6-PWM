@@ -87,10 +87,15 @@
 /* Potentiometer configuration */
 #define ADC_MAX             4095
 #define ADC_CENTER          2048
-#define ADC_DEAD_ZONE       25
+// Adjust this value so the knob is more "sensitive"
+// As the name suggest, 
+//  it's the potentialmeter zone where it's not very responsive
+#define ADC_DEAD_ZONE       25       
 
-// Voltage level 
+// Voltage level (V)
 #define MOTOR_SUPPLY_MV    6000
+// Adjust this value so the knob is more "sensitive"
+// This is min value where the potentiometer "zero" would start from
 #define MOTOR_MIN_MV       3000
 
 /* Motor configuration */
