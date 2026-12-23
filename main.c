@@ -10,7 +10,7 @@
  * FEATURES:
  *   - Bidirectional motor speed control
  *   - Potentiometer / UART control modes
- *   - SW1 (PF4) toggles control mode
+ *   - SW1 (PF4) toggles control mode: knob (default), uart
  *   - Quadrature encoder speed measurement (X2)
  *   - Signed RPM on 3-digit 7-segment display
  *   - Periodic UART speed transmission
@@ -55,7 +55,6 @@
  *   Assumes 3 encoder pulses per motor shaft revolution,
  *   90:1 gearbox and X2 decoding.
  *   Verify encoder direction and counts on physical hardware.
- *   Firmware has not been compiled or hardware-tested.
  * ============================================================ */
 
 #include <stdint.h>
